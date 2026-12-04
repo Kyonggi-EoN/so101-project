@@ -1,0 +1,35 @@
+{%- comment -%}
+  보고서 한 편: 왼쪽 표지, 오른쪽 종류·제목·저자·요약·숫자·버튼. 데이터: _data/exhibition.yml의 report
+  옵션: title, eyebrow, heading(false면 제목줄 숨김)
+{%- endcomment -%}
+{%- assign s = include.section -%}
+{%- assign r = site.data.exhibition.report -%}
+{%- if r %}
+<section class="section" id="report">
+  <div class="container">
+    {%- include section-head.html section=s title="보고서" %}
+    <article class="doc-feature">
+      <a class="doc-feature__cover" href="{% include link-url.html url=r.url %}" tabindex="-1" aria-hidden="true">
+        <img src="{{ r.image | relative_url }}" alt="" loading="lazy">
+      </a>
+      <div class="doc-feature__body">
+        <p class="eyebrow">{{ r.kind }}{% if r.date %} · {{ r.date }}{% endif %}</p>
+        <h3 class="doc-feature__title"><a href="{% include link-url.html url=r.url %}">{{ r.title }}</a></h3>
+        {%- if r.authors %}<p class="doc-feature__authors">{{ r.authors }}</p>{% endif %}
+        {%- if r.text %}<p class="doc-feature__text">{{ r.text }}</p>{% endif %}
+        {%- if r.stats %}
+        <dl class="doc-feature__stats">
+          {%- for st in r.stats %}
+          <div><dt>{{ st.label }}</dt><dd>{{ st.value }}</dd></div>
+          {%- endfor %}
+        </dl>
+        {%- endif %}
+        <div class="btn-row">
+          <a class="btn btn--primary" href="{% include link-url.html url=r.url %}">웹에서 읽기{% include icon.html name="arrow" %}</a>
+          {%- if r.pdf %}<a class="btn btn--ghost" href="{% include link-url.html url=r.pdf %}">{% include icon.html name="download" %}PDF</a>{% endif %}
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+{%- endif %}

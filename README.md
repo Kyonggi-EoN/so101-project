@@ -18,7 +18,7 @@ Jekyll 사이트입니다. 홈페이지와 같은 원칙으로 **콘텐츠와 �
 | 첫 화면 소개 문구 · 버튼 · '시작하기' 글 · 섹션 순서 | `index.md` (머리말과 본문) | 필요 없음 |
 | 첫 화면 '영상' (유튜브) | `_data/videos.yml` — 영상 ID·날짜·길이·제목·설명 | 필요 없음 |
 | 첫 화면 '진행 경과' | `_data/timeline.yml` | 필요 없음 |
-| 첫 화면 '전시회 자료' (보고서·포스터 카드) | `_data/exhibition.yml`, PDF는 `assets/files/`, 표지는 `assets/images/exhibition/` | 필요 없음 |
+| 첫 화면 '보고서' · '포스터' · '성과전시회'(현장 사진) | `_data/exhibition.yml`, PDF는 `assets/files/`, 표지는 `assets/images/exhibition/` | 필요 없음 |
 | 보고서 웹 페이지 (`/report/`) | `report.md` (본문), 그림은 `assets/images/report/` | Markdown |
 | 첫 화면 '문서' 목록 | `_data/docs.yml` | 필요 없음 |
 | 홈페이지 메뉴 · 푸터 연락처 | `_data/navigation.yml`, `_data/social.yml` (홈페이지와 같게 유지) | 필요 없음 |
@@ -27,15 +27,15 @@ Jekyll 사이트입니다. 홈페이지와 같은 원칙으로 **콘텐츠와 �
 
 ```
 .
-├── index.md                 첫 화면: 제목 칸 → 영상 → 전시회 자료 → 프로젝트 → 진행 경과 → 시작하기 → 문서
+├── index.md                 첫 화면: 제목 칸 → 영상 → 보고서 → 포스터 → 성과전시회 → 프로젝트 → 진행 경과 → 시작하기 → 문서
 ├── report.md                성과전시회 논문형 보고서를 웹으로 풀어 쓴 글 → /so101-project/report/
 ├── 404.md
 ├── _projects/               프로젝트 페이지   <이름>.md → /so101-project/projects/<이름>/
 ├── _templates/project.md    프로젝트 페이지 템플릿 (빌드에 포함되지 않음)
-├── _data/                   videos(영상), exhibition(전시회 자료), timeline(진행 경과), docs(문서 목록),
+├── _data/                   videos(영상), exhibition(보고서·포스터·성과전시회), timeline(진행 경과), docs(문서 목록),
 │                            navigation·social(홈페이지 메뉴·연락처), labels(상태 이름)
 ├── _layouts/                default → page / project / report
-├── _includes/               head, header, footer, sections/(videos, projects, timeline, docs), 작은 조각들
+├── _includes/               head, header, footer, sections/(videos, report, posters, exhibition, projects, timeline, docs), 작은 조각들
 ├── assets/css/site.css      이 사이트에만 있는 모양
 ├── assets/js/site.js        영상 재생 + 홈페이지의 메뉴·바람 스크립트를 불러옴
 ├── assets/images/projects/  프로젝트 사진

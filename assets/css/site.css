@@ -161,20 +161,166 @@
   color: var(--text-muted);
 }
 
-/* 성과전시회 자료 (_includes/sections/exhibition.html): 보고서·포스터 표지 카드.
-   프로젝트 카드(.card)와 같고, 사진 칸만 세로로 두어 표지 위쪽(제목·저자)이 보이게 합니다. */
-.card--doc .card__media {
-  aspect-ratio: 4 / 5;
+/* 첫 화면 '보고서' (_includes/sections/report.html): 왼쪽 표지, 오른쪽 글 */
+.doc-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) 1fr;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.doc-feature__cover img,
+.doc-card__cover img {
+  display: block;
+  width: 100%;
   border: 1px solid var(--border);
+  transition: transform 400ms var(--ease);
 }
 
-.card--doc .card__media img {
-  object-position: top;
+.doc-feature__cover:hover img {
+  transform: scale(1.02);
 }
 
-.card__authors {
-  margin-top: 0;
-  padding-top: 0;
+.doc-feature__body {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.doc-feature__title {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.doc-feature__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.doc-feature__title a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.doc-feature__authors,
+.doc-card__authors {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.doc-feature__text {
+  max-width: var(--prose);
+  color: var(--text-muted);
+}
+
+/* 숫자 칸: 위에 진한 선, 상자 없음 */
+.doc-feature__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 10rem));
+  gap: var(--space-5);
+  margin: var(--space-2) 0;
+}
+
+.doc-feature__stats div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.doc-feature__stats dd {
+  order: -1; /* 숫자를 설명 위에 */
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.doc-feature__stats dt {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.doc-feature .btn-row {
+  margin-top: var(--space-2);
+}
+
+/* 첫 화면 '포스터' (_includes/sections/posters.html): 작은 표지 + 글, 두 칸 */
+.doc-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: var(--space-6);
+}
+
+.doc-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.doc-card__cover {
+  overflow: hidden;
+}
+
+.doc-card:hover .doc-card__cover img {
+  transform: scale(1.03);
+}
+
+.doc-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 100%;
+}
+
+.doc-card__title {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.doc-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.doc-card:hover .doc-card__title a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.doc-card__text {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  color: var(--text-muted);
+}
+
+.doc-card .sub-links {
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+@media (max-width: 720px) {
+  .doc-feature {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .doc-feature__cover {
+    max-width: 14rem;
+  }
+
+  .doc-card {
+    grid-template-columns: 6.5rem 1fr;
+    gap: var(--space-4);
+  }
 }
 
 /* 보고서 페이지 (_layouts/report.html, report.md) */
@@ -295,4 +441,52 @@
 .report-bars__row b {
   font-variant-numeric: tabular-nums;
   text-align: right;
+}
+
+/* 첫 화면 '성과전시회' (_includes/sections/exhibition.html): 한 줄 소개 + 현장 사진 줄 */
+.exhibition-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-5);
+  color: var(--text-muted);
+}
+
+.section__head + .exhibition-intro {
+  margin-top: var(--space-5);
+}
+
+.exhibition-photo {
+  margin: 0;
+}
+
+.exhibition-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--bg-subtle);
+}
+
+.exhibition-photo figcaption {
+  display: grid;
+  gap: var(--space-1);
+  padding-top: var(--space-3);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  color: var(--text-muted);
+}
+
+.exhibition-photo figcaption span {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 제목줄 선과 보고서·포스터 사이 간격. 홈페이지의 '제목줄 + 카드 묶음'(.section__head + .grid)과 같게 */
+.section__head + .doc-feature,
+.section__head + .doc-cards {
+  margin-top: var(--space-6);
 }

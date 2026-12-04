@@ -17,8 +17,10 @@ actions:
     style: ghost
 sections:
   - videos
+  - report
+  - posters
   - type: exhibition
-    title: 전시회 자료
+    title: 성과전시회
   - projects
   - timeline
   - type: content

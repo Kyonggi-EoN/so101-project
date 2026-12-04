@@ -1,46 +1,72 @@
-# 첫 화면 '성과전시회' 섹션. 전시회에 낸 보고서·포스터를 표지 카드로 보여 줍니다 (_includes/sections/exhibition.html).
-# event: 섹션 제목줄 위 작은 글과 오른쪽 '전시회 소식' 링크
-# items: 위에서부터 순서대로 보입니다.
-#   kind   카드 사진 위 작은 칸에 보이는 종류 (보고서·포스터)
-#   url    카드를 누르면 갈 곳. 사이트 안 페이지면 /로 시작 (baseurl은 자동으로 붙음)
-#   pdf    'PDF' 링크. 파일은 assets/files/에
-#   online EoN 홈페이지 온라인 전시의 같은 포스터 페이지 (없으면 지움)
-#   image  표지 미리보기. PDF 첫 쪽을 가로 900px 정도로 저장 (assets/images/exhibition/)
+# 첫 화면의 '보고서', '포스터', '성과전시회' 세 섹션이 이 파일 하나를 나눠 씁니다.
+#   보고서     → report     (_includes/sections/report.html)
+#   포스터     → posters    (_includes/sections/posters.html)
+#   성과전시회 → event, photos (_includes/sections/exhibition.html)
+# 주소가 /로 시작하면 사이트 안 주소입니다 (baseurl은 자동으로 붙음). PDF는 assets/files/,
+# 표지 미리보기(PDF 첫 쪽, 가로 900px)는 assets/images/exhibition/에 둡니다.
 
-event:
-  title: 2026 전자공학부 성과전시회
-  date: "2026.11.24–25"
-  url: https://kyonggi-eon.github.io/news/2026/ee-exhibition-posters/
+# ── 보고서: 표지 한 장 + 요약 + 숫자 + 버튼 ────────────────────
+report:
+  title: 저가형 로봇팔 SO-101을 사용한 정교한 작업 수행
+  kind: 논문형 보고서 · 12쪽
+  authors: 박모세 · 장성진 · 정유진
+  date: "2026.11.24"
+  text: 저가형 로봇팔과 USB 카메라 한 대로 정육면체를 집어 상자에 넣는 작업을 모방 학습시켰습니다. 시연 수와 학습 스텝에 따라 성공률이 어떻게 달라지는지 비교하고, 서보 고장과 학습 환경 문제처럼 개발 중 막혔던 일까지 정리했습니다.
+  stats:
+    - value: 80%
+      label: 시연 40개로 학습한 정책
+    - value: 45%
+      label: 시연 30개로 줄였을 때
+    - value: 10만
+      label: 학습 스텝
+  image: /assets/images/exhibition/report-cover.webp
+  image_alt: 논문형 보고서 첫 쪽
+  url: /report/
+  pdf: /assets/files/so101-report.pdf
 
-items:
-  - kind: 보고서
-    title: 저가형 로봇팔 SO-101을 사용한 정교한 작업 수행
-    authors: 박모세 · 장성진 · 정유진
-    text: 시연 40개로 학습한 ACT 정책이 정육면체를 상자에 넣는 작업을 80% 성공했습니다. 실험 설계와 개발 중 겪은 문제까지 웹 페이지로 풀어 썼습니다.
-    image: /assets/images/exhibition/report-cover.webp
-    image_alt: 논문형 보고서 첫 쪽
-    url: /report/
-    pdf: /assets/files/so101-report.pdf
-    pdf_label: PDF 12쪽
-
-  - kind: 포스터
-    title: LeRobot 기반 SO-101 로봇팔 프로젝트
+# ── 포스터: 위에서부터 순서대로 ─────────────────────────────────
+#   online  EoN 홈페이지 온라인 전시의 같은 포스터 페이지 (없으면 지움)
+posters:
+  - title: LeRobot 기반 SO-101 로봇팔 프로젝트
     authors: 박모세 · 장성진 · 정유진 · 이다민
-    text: 리더 팔로 시연을 모으고 ACT 정책으로 물건 옮기기를 자동으로 수행한 과정을 A1 한 장에 담았습니다.
+    text: 리더 팔로 시연을 모으고 ACT 정책으로 물건 옮기기를 자동으로 수행한 과정을 한 장에 담았습니다.
     image: /assets/images/exhibition/poster-lerobot.webp
     image_alt: LeRobot 기반 SO-101 로봇팔 프로젝트 포스터
-    url: /assets/files/poster-lerobot.pdf
     pdf: /assets/files/poster-lerobot.pdf
-    pdf_label: PDF A1
     online: https://kyonggi-eon.github.io/news/2026/ee-exhibition-posters/eon-robot-2/
 
-  - kind: 포스터
-    title: 스마트폰을 이용한 5자유도 로봇팔 SO-101 원격 조작 시스템
+  - title: 스마트폰을 이용한 5자유도 로봇팔 SO-101 원격 조작 시스템
     authors: 장성진
     text: 손에 든 스마트폰을 움직이면 로봇팔이 따라 움직입니다. 6자유도 움직임을 5자유도 팔에 맞게 바꾸는 방법과 안전장치를 설명합니다.
     image: /assets/images/exhibition/poster-phone-teleop.webp
     image_alt: 스마트폰 원격 조작 시스템 포스터
-    url: /assets/files/poster-phone-teleop.pdf
     pdf: /assets/files/poster-phone-teleop.pdf
-    pdf_label: PDF A1
     online: https://kyonggi-eon.github.io/news/2026/ee-exhibition-posters/eon-robot-1/
+
+# ── 성과전시회: 제목줄 위 작은 글, 한 줄 소개, 링크, 현장 사진 ──
+event:
+  title: 2026 전자공학부 성과전시회
+  date: "2026.11.24–25"
+  where: 제2공학관 1층 로비
+  text: 위 보고서와 포스터를 들고 나가, 시연 시간마다 루프 장치 위에서 로봇팔을 움직였습니다.
+  url: https://kyonggi-eon.github.io/news/2026/ee-exhibition-posters/
+  url_label: 온라인 전시
+  links:
+    - label: 로봇 시연 기록 (영상)
+      url: https://kyonggi-eon.github.io/blog/2026/ee-exhibition-robot-demo/
+
+# 현장 사진. 왼쪽부터 시간 순. 가로 1200px·3:2로 잘라 assets/images/exhibition/photos/에
+# (원본의 촬영 정보(EXIF)는 지우고, 얼굴이 정면으로 찍힌 관람객은 잘라 냄)
+photos:
+  - image: /assets/images/exhibition/photos/prep.webp
+    time: "11월 24일 11:04"
+    caption: 개막 전, 시연 작업대를 맞추는 중
+    alt: 로봇팔과 상자를 올린 작업대 뒤에서 부원이 장비를 정리하는 모습
+  - image: /assets/images/exhibition/photos/booth.webp
+    time: "11월 24일 12:43"
+    caption: 포스터 두 장 사이에 놓인 SO-101과 루프 장치
+    alt: LeRobot 포스터와 스마트폰 원격 조작 포스터 사이 책상 위에 보라색 SO-101 팔, 파란 정육면체, 흰 상자, 카메라 삼각대가 놓인 부스
+  - image: /assets/images/exhibition/photos/visitors.webp
+    time: "11월 24일 13:16"
+    caption: 제2공학관 1층 로비, EoN 부스 앞의 관람객
+    alt: 로비에 늘어선 포스터 사이로 관람객들이 EoN 부스와 다른 포스터를 보는 모습

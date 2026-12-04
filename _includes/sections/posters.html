@@ -1,0 +1,32 @@
+{%- comment -%}
+  포스터 목록: 작은 표지 + 제목·저자·설명·링크를 두 칸으로. 데이터: _data/exhibition.yml의 posters
+  카드를 누르면 포스터 PDF가 열립니다.
+  옵션: title, eyebrow, heading(false면 제목줄 숨김)
+{%- endcomment -%}
+{%- assign s = include.section -%}
+{%- assign posters = site.data.exhibition.posters -%}
+{%- if posters.size > 0 %}
+<section class="section" id="posters">
+  <div class="container">
+    {%- include section-head.html section=s title="포스터" %}
+    <div class="doc-cards">
+      {%- for d in posters %}
+      <article class="doc-card">
+        <div class="doc-card__cover">
+          <img src="{{ d.image | relative_url }}" alt="{{ d.image_alt }}" loading="lazy">
+        </div>
+        <div class="doc-card__body">
+          <h3 class="doc-card__title"><a class="cover-link" href="{% include link-url.html url=d.pdf %}">{{ d.title }}</a></h3>
+          {%- if d.authors %}<p class="doc-card__authors">{{ d.authors }}</p>{% endif %}
+          {%- if d.text %}<p class="doc-card__text">{{ d.text }}</p>{% endif %}
+          <div class="sub-links">
+            <a href="{% include link-url.html url=d.pdf %}">{% include icon.html name="download" %}PDF</a>
+            {%- if d.online %}<a href="{{ d.online }}">{% include icon.html name="external" %}온라인 전시</a>{% endif %}
+          </div>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}

@@ -401,6 +401,18 @@ L4에서는 10.5 step/s로 안정적으로 학습되어 7만 5천 스텝을 약 
 
 LeRobot을 공개한 Hugging Face와 오픈소스 커뮤니티에 감사드립니다.
 
+## 성과전시회에서 {#exhibition}
+
+이 프로젝트는 2026년 11월 24~25일 제2공학관 1층 로비에서 열린 전자공학부 성과전시회에 포스터와 함께 나갔습니다.
+4장의 루프 장치를 그대로 옮겨 놓고, 시연 시간(12:00~12:30, 17:00~17:30)에 로봇팔을 움직였습니다.
+
+<figure>
+  <img src="{{ '/assets/images/exhibition/photos/booth-wide.webp' | relative_url }}" alt="LeRobot 포스터와 스마트폰 원격 조작 포스터 사이 책상 위에 보라색 SO-101 팔, 파란 정육면체, 흰 상자, 카메라 삼각대가 놓인 EoN 부스" loading="lazy">
+  <figcaption>11월 24일 12:43, EoN 부스. 왼쪽이 이 보고서의 포스터, 앞쪽이 스마트폰 원격 조작 포스터입니다.</figcaption>
+</figure>
+
+시연 영상과 당일 기록은 [성과전시회 로봇 시연](https://kyonggi-eon.github.io/blog/2026/ee-exhibition-robot-demo/) 글에 있습니다.
+
 ## 참고문헌 {#references}
 
 1. R. Cadene et al. LeRobot: State-of-the-art Machine Learning for Real-World Robotics in PyTorch. <https://github.com/huggingface/lerobot>, 2024.

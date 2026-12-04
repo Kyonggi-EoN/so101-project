@@ -1,44 +1,45 @@
 {%- comment -%}
-  성과전시회 자료. 데이터: _data/exhibition.yml
-  보고서·포스터 표지를 세로 카드로 보여 줍니다. 카드 모양은 프로젝트 카드(.card)와 같고, 사진 칸만 세로(.card--doc)입니다.
-  옵션: title, eyebrow, heading(false면 제목줄 숨김)
+  성과전시회: 제목줄(위 작은 글에 날짜·장소, 오른쪽 온라인 전시 링크) → 한 줄 소개·링크 → 현장 사진 줄.
+  데이터: _data/exhibition.yml의 event, photos
+  옵션: title, heading(false면 제목줄 숨김)
 {%- endcomment -%}
 {%- assign s = include.section -%}
-{%- assign ex = site.data.exhibition -%}
-{%- if ex.items.size > 0 %}
+{%- assign ev = site.data.exhibition.event -%}
+{%- assign photos = site.data.exhibition.photos -%}
+{%- if ev %}
 <section class="section" id="exhibition">
   <div class="container">
-    {%- assign head = s -%}
-    {%- unless head.heading == false %}
+    {%- unless s.heading == false %}
     <div class="section__head">
       <div>
-        <p class="eyebrow">{{ ex.event.title }} · {{ ex.event.date }}</p>
-        <h2 class="section__title">{{ s.title | default: "전시회 자료" }}</h2>
+        <p class="eyebrow">{{ ev.date }}{% if ev.where %} · {{ ev.where }}{% endif %}</p>
+        <h2 class="section__title">{{ s.title | default: ev.title }}</h2>
       </div>
-      {%- if ex.event.url %}
-      <a class="section__more" href="{% include link-url.html url=ex.event.url %}">온라인 전시{% include icon.html name="arrow" %}</a>
+      {%- if ev.url %}
+      <a class="section__more" href="{% include link-url.html url=ev.url %}">{{ ev.url_label | default: "자세히" }}{% include icon.html name="arrow" %}</a>
       {%- endif %}
     </div>
     {%- endunless %}
-    <div class="grid grid--3">
-      {%- for d in ex.items %}
-      <article class="card card--doc">
-        <div class="card__media">
-          <img src="{{ d.image | relative_url }}" alt="{{ d.image_alt }}" loading="lazy">
-          <span class="card__label">{{ d.kind }}</span>
-        </div>
-        <div class="card__body">
-          <h3 class="card__title"><a class="card__link cover-link" href="{% include link-url.html url=d.url %}">{{ d.title }}</a></h3>
-          {%- if d.authors %}<p class="card__foot card__authors">{{ d.authors }}</p>{% endif %}
-          {%- if d.text %}<p class="card__text">{{ d.text }}</p>{% endif %}
-          <div class="sub-links card__actions">
-            {%- if d.pdf %}<a href="{% include link-url.html url=d.pdf %}">{% include icon.html name="download" %}{{ d.pdf_label | default: "PDF" }}</a>{% endif %}
-            {%- if d.online %}<a href="{{ d.online }}">{% include icon.html name="external" %}온라인 전시</a>{% endif %}
-          </div>
-        </div>
-      </article>
+    {%- if ev.text or ev.links %}
+    <div class="exhibition-intro">
+      {%- if ev.text %}<p>{{ ev.text }}</p>{% endif %}
+      {%- if ev.links %}
+      <div class="sub-links">
+        {%- for l in ev.links %}<a href="{% include link-url.html url=l.url %}">{% include icon.html name="arrow-up-right" %}{{ l.label }}</a>{% endfor %}
+      </div>
+      {%- endif %}
+    </div>
+    {%- endif %}
+    {%- if photos.size > 0 %}
+    <div class="grid grid--3 exhibition-photos">
+      {%- for ph in photos %}
+      <figure class="exhibition-photo">
+        <img src="{{ ph.image | relative_url }}" alt="{{ ph.alt }}" loading="lazy">
+        <figcaption>{% if ph.time %}<span>{{ ph.time }}</span>{% endif %}{{ ph.caption }}</figcaption>
+      </figure>
       {%- endfor %}
     </div>
+    {%- endif %}
   </div>
 </section>
 {%- endif %}
