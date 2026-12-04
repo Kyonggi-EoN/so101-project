@@ -1,0 +1,44 @@
+---
+layout: default
+---
+{%- comment -%}
+  보고서를 웹 페이지로 풀어 쓴 글. 모양은 프로젝트 페이지(_layouts/project.html)와 같고, 머리에 저자·버튼이 더 있습니다.
+  머리말: title, summary(제목 아래 한두 문장), authors(이름·소속 목록), date, venue(어디에 낸 글인지),
+          tags, actions(버튼: label, url, icon, style: primary|ghost)
+  본문 맨 위에 '* 목차\n{:toc}'를 두면 kramdown이 h2·h3로 목차를 만듭니다.
+{%- endcomment -%}
+<article class="article report">
+  <div class="article__top">
+  {%- include page-wind.html class="article__wind" %}
+  <header class="article__head container container--prose">
+    <p class="eyebrow"><a href="{{ '/' | relative_url }}">← {{ site.title }}</a></p>
+    <h1 class="article__title">{{ page.title }}</h1>
+    {%- if page.summary %}<p class="article__lead">{{ page.summary }}</p>{% endif %}
+    {%- if page.authors %}
+    <ul class="report__authors">
+      {%- for a in page.authors %}
+      <li><strong>{{ a.name }}</strong>{% if a.affiliation %} <span>{{ a.affiliation }}</span>{% endif %}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    <div class="meta">
+      {%- if page.venue %}<span>{{ page.venue }}</span>{% endif %}
+      {%- if page.date %}<span>{{ page.date | date: "%Y.%m.%d" }}</span>{% endif %}
+    </div>
+    {%- if page.tags.size > 0 %}
+    <ul class="tags">{% for t in page.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+    {%- endif %}
+    {%- if page.actions %}
+    <div class="btn-row">
+      {%- for a in page.actions %}
+      <a class="btn btn--{{ a.style | default: 'primary' }}" href="{% include link-url.html url=a.url %}">{% if a.icon %}{% include icon.html name=a.icon %}{% endif %}{{ a.label }}</a>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </header>
+  </div>
+
+  <div class="container container--prose prose">
+    {{ content }}
+  </div>
+</article>

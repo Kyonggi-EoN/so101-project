@@ -160,3 +160,139 @@
   font-size: var(--fs-sm);
   color: var(--text-muted);
 }
+
+/* 성과전시회 자료 (_includes/sections/exhibition.html): 보고서·포스터 표지 카드.
+   프로젝트 카드(.card)와 같고, 사진 칸만 세로로 두어 표지 위쪽(제목·저자)이 보이게 합니다. */
+.card--doc .card__media {
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--border);
+}
+
+.card--doc .card__media img {
+  object-position: top;
+}
+
+.card__authors {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* 보고서 페이지 (_layouts/report.html, report.md) */
+.report__authors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.report__authors span {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+/* 맨 위 숫자 네 칸. 홈페이지의 카드처럼 위에 진한 선, 상자 없음 */
+.report-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--space-5);
+}
+
+.report-stats > div {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.report-stats strong {
+  font-size: var(--fs-xl);
+  line-height: var(--lh-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.report-stats span {
+  font-size: var(--fs-xs);
+  line-height: var(--lh-sm);
+  color: var(--text-muted);
+}
+
+/* kramdown 목차 (* 목차 {:toc}) */
+.prose #markdown-toc {
+  padding: var(--space-4) var(--space-5);
+  border-left: 3px solid var(--line);
+  background: var(--bg-subtle);
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+
+.prose #markdown-toc ul {
+  padding-left: var(--space-5);
+  list-style: none;
+}
+
+.prose #markdown-toc a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.prose #markdown-toc a:hover {
+  color: var(--brand-text);
+  text-decoration: underline;
+}
+
+.prose figure {
+  margin-block: var(--space-6);
+}
+
+.prose figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-sm);
+  color: var(--text-muted);
+}
+
+.prose .figure--narrow img {
+  max-width: min(100%, 26rem);
+}
+
+.prose h2,
+.prose h3 {
+  scroll-margin-top: 5rem; /* 목차를 눌렀을 때 머리줄에 제목이 가리지 않게 */
+}
+
+/* 성공률 막대 (표 아래 같은 숫자를 눈으로 비교) */
+.report-bars {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.report-bars__row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr 3rem;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+}
+
+.report-bars__track {
+  height: 0.75rem;
+  background: var(--bg-subtle);
+}
+
+.report-bars__track i {
+  display: block;
+  height: 100%;
+  background: var(--text);
+}
+
+.report-bars__row:last-child .report-bars__track i {
+  background: var(--brand);
+}
+
+.report-bars__row b {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}

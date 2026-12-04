@@ -1,0 +1,44 @@
+{%- comment -%}
+  성과전시회 자료. 데이터: _data/exhibition.yml
+  보고서·포스터 표지를 세로 카드로 보여 줍니다. 카드 모양은 프로젝트 카드(.card)와 같고, 사진 칸만 세로(.card--doc)입니다.
+  옵션: title, eyebrow, heading(false면 제목줄 숨김)
+{%- endcomment -%}
+{%- assign s = include.section -%}
+{%- assign ex = site.data.exhibition -%}
+{%- if ex.items.size > 0 %}
+<section class="section" id="exhibition">
+  <div class="container">
+    {%- assign head = s -%}
+    {%- unless head.heading == false %}
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">{{ ex.event.title }} · {{ ex.event.date }}</p>
+        <h2 class="section__title">{{ s.title | default: "전시회 자료" }}</h2>
+      </div>
+      {%- if ex.event.url %}
+      <a class="section__more" href="{% include link-url.html url=ex.event.url %}">온라인 전시{% include icon.html name="arrow" %}</a>
+      {%- endif %}
+    </div>
+    {%- endunless %}
+    <div class="grid grid--3">
+      {%- for d in ex.items %}
+      <article class="card card--doc">
+        <div class="card__media">
+          <img src="{{ d.image | relative_url }}" alt="{{ d.image_alt }}" loading="lazy">
+          <span class="card__label">{{ d.kind }}</span>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title"><a class="card__link cover-link" href="{% include link-url.html url=d.url %}">{{ d.title }}</a></h3>
+          {%- if d.authors %}<p class="card__foot card__authors">{{ d.authors }}</p>{% endif %}
+          {%- if d.text %}<p class="card__text">{{ d.text }}</p>{% endif %}
+          <div class="sub-links card__actions">
+            {%- if d.pdf %}<a href="{% include link-url.html url=d.pdf %}">{% include icon.html name="download" %}{{ d.pdf_label | default: "PDF" }}</a>{% endif %}
+            {%- if d.online %}<a href="{{ d.online }}">{% include icon.html name="external" %}온라인 전시</a>{% endif %}
+          </div>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}

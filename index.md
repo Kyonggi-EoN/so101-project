@@ -17,6 +17,8 @@ actions:
     style: ghost
 sections:
   - videos
+  - type: exhibition
+    title: 전시회 자료
   - projects
   - timeline
   - type: content

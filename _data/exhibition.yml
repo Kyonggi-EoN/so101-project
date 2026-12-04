@@ -1,0 +1,46 @@
+# 첫 화면 '성과전시회' 섹션. 전시회에 낸 보고서·포스터를 표지 카드로 보여 줍니다 (_includes/sections/exhibition.html).
+# event: 섹션 제목줄 위 작은 글과 오른쪽 '전시회 소식' 링크
+# items: 위에서부터 순서대로 보입니다.
+#   kind   카드 사진 위 작은 칸에 보이는 종류 (보고서·포스터)
+#   url    카드를 누르면 갈 곳. 사이트 안 페이지면 /로 시작 (baseurl은 자동으로 붙음)
+#   pdf    'PDF' 링크. 파일은 assets/files/에
+#   online EoN 홈페이지 온라인 전시의 같은 포스터 페이지 (없으면 지움)
+#   image  표지 미리보기. PDF 첫 쪽을 가로 900px 정도로 저장 (assets/images/exhibition/)
+
+event:
+  title: 2026 전자공학부 성과전시회
+  date: "2026.11.24–25"
+  url: https://kyonggi-eon.github.io/news/2026/ee-exhibition-posters/
+
+items:
+  - kind: 보고서
+    title: 저가형 로봇팔 SO-101을 사용한 정교한 작업 수행
+    authors: 박모세 · 장성진 · 정유진
+    text: 시연 40개로 학습한 ACT 정책이 정육면체를 상자에 넣는 작업을 80% 성공했습니다. 실험 설계와 개발 중 겪은 문제까지 웹 페이지로 풀어 썼습니다.
+    image: /assets/images/exhibition/report-cover.webp
+    image_alt: 논문형 보고서 첫 쪽
+    url: /report/
+    pdf: /assets/files/so101-report.pdf
+    pdf_label: PDF 12쪽
+
+  - kind: 포스터
+    title: LeRobot 기반 SO-101 로봇팔 프로젝트
+    authors: 박모세 · 장성진 · 정유진 · 이다민
+    text: 리더 팔로 시연을 모으고 ACT 정책으로 물건 옮기기를 자동으로 수행한 과정을 A1 한 장에 담았습니다.
+    image: /assets/images/exhibition/poster-lerobot.webp
+    image_alt: LeRobot 기반 SO-101 로봇팔 프로젝트 포스터
+    url: /assets/files/poster-lerobot.pdf
+    pdf: /assets/files/poster-lerobot.pdf
+    pdf_label: PDF A1
+    online: https://kyonggi-eon.github.io/news/2026/ee-exhibition-posters/eon-robot-2/
+
+  - kind: 포스터
+    title: 스마트폰을 이용한 5자유도 로봇팔 SO-101 원격 조작 시스템
+    authors: 장성진
+    text: 손에 든 스마트폰을 움직이면 로봇팔이 따라 움직입니다. 6자유도 움직임을 5자유도 팔에 맞게 바꾸는 방법과 안전장치를 설명합니다.
+    image: /assets/images/exhibition/poster-phone-teleop.webp
+    image_alt: 스마트폰 원격 조작 시스템 포스터
+    url: /assets/files/poster-phone-teleop.pdf
+    pdf: /assets/files/poster-phone-teleop.pdf
+    pdf_label: PDF A1
+    online: https://kyonggi-eon.github.io/news/2026/ee-exhibition-posters/eon-robot-1/
